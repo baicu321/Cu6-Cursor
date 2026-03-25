@@ -1,23 +1,21 @@
 package com.github.cu6;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import org.lwjgl.glfw.GLFW;
 
-@EventBusSubscriber(value = Dist.CLIENT, modid = Cu6Cursor.MOD_ID)
 public class CCKeyMappings {
 
-    public static final KeyMapping FREE_CURSOR = new KeyMapping(
-            "key.cu6_cursor.free_cursor",
+    public static final String KEY_CATEGORY = "key.categories.cu6_cursor";
+    public static final String KEY_UNLOCK = "key.cu6_cursor.unlock";
+
+    public static final KeyMapping UNLOCK_KEY = new KeyMapping(
+            KEY_UNLOCK,
+            KeyConflictContext.UNIVERSAL,
+            InputConstants.Type.MOUSE,
             GLFW.GLFW_MOUSE_BUTTON_MIDDLE,
-            "key.categories.misc"
+            KEY_CATEGORY
     );
 
-    @SubscribeEvent
-    public static void registerKeys(RegisterKeyMappingsEvent event) {
-        event.register(FREE_CURSOR);
-    }
 }
